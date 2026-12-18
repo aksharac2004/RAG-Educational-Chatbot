@@ -1,0 +1,33 @@
+# Core
+Flask==3.1.0
+python-dotenv==1.0.1
+Werkzeug==3.1.3
+
+# RAG: embeddings + vector DB
+chromadb==0.5.5
+sentence-transformers==2.7.0
+numpy==1.26.4
+
+# Document parsing
+pypdf==4.3.1
+python-docx==1.1.2
+
+# LLM providers (all optional except fallback which needs nothing)
+# Gemini via Google AI Studio uses plain `requests` (no extra lib needed).
+# Optional official lib (only if you want it): google-generativeai
+openai==1.51.0
+groq==0.11.0
+requests==2.32.3
+# Older OpenAI/Groq SDKs require the pre-0.28 HTTPX interface.
+httpx==0.27.2
+# Chroma 0.5.5 uses the older PostHog capture signature.
+posthog>=2.4,<4
+# Avoid incompatible newer transformer releases with sentence-transformers 2.7.
+transformers>=4.34,<4.46
+
+# --- Notes ---
+# * No API key is required to run: the app falls back to an extractive
+#   answerer + local sentence-transformer embeddings.
+# * For best answers add ONE key to .env: OPENAI_API_KEY or GROQ_API_KEY
+#   (Groq has a free tier) — or run Ollama locally (no key).
+# * Windows: if `pip install chromadb` is slow, use Python 3.10/3.11.
